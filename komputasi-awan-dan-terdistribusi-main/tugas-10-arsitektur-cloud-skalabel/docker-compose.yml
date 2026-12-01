@@ -1,35 +1,48 @@
-version: "3.8"
+x-small: &small
+  build: ./app
+  environment: &small-env
+    WORK_MS: "20"
+  deploy:
+    resources:
+      limits: { cpus: "0.5", memory: 128m }
 
 services:
   app1:
-    build: ./app
-    environment:
-      - INSTANCE_ID=app1
-      - PORT=8000
-
+    <<: *small
+    environment: { <<: *small-env, INSTANCE_ID: app1 }
   app2:
-    build: ./app
-    environment:
-      - INSTANCE_ID=app2
-      - PORT=8000
-
+    <<: *small
+    environment: { <<: *small-env, INSTANCE_ID: app2 }
   app3:
-    build: ./app
-    environment:
-      - INSTANCE_ID=app3
-      - PORT=8000
-
-  # TODO: jika kalian melakukan simulasi scale-up (langkah 5 di README),
-  # tambahkan service "app4" di sini dengan pola yang sama, lalu tambahkan
-  # "server app4:8000;" ke upstream block di nginx/nginx.conf.
-
+    <<: *small
+    environment: { <<: *small-env, INSTANCE_ID: app3 }
   nginx:
-    image: nginx:alpine
-    ports:
-      - "8080:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - app1
-      - app2
-      - app3
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: ["./nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [app1, app2, app3]
+
+  app4:
+    <<: *small
+    profiles: ["scale4"]
+    environment: { <<: *small-env, INSTANCE_ID: app4 }
+  nginx4:
+    image: nginx:1.27-alpine
+    profiles: ["scale4"]
+    ports: ["8080:80"]
+    volumes: ["./nginx/nginx-4.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [app1, app2, app3, app4]
+
+  app-big:
+    build: ./app
+    profiles: ["vertical"]
+    environment: { WORK_MS: "20", INSTANCE_ID: app-big }
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1g }
+  nginx-vertical:
+    image: nginx:1.27-alpine
+    profiles: ["vertical"]
+    ports: ["8080:80"]
+    volumes: ["./nginx/nginx-vertical.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [app-big]
