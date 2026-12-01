@@ -13,7 +13,7 @@ def hit(url: str, timeout: float):
         with urllib.request.urlopen(url, timeout=timeout) as r:
             data = json.loads(r.read())
         return data.get("instance", "?"), time.perf_counter() - t0, None
-    except Exception as e:  # gagal / timeout / 502
+    except Exception as e:
         return None, time.perf_counter() - t0, type(e).__name__
 
 
