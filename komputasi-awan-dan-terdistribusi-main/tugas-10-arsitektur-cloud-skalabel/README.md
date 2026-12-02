@@ -122,8 +122,6 @@ python load_test.py -n 300 -c 30 --label vertical-1
 docker compose --profile scale4 --profile vertical down --remove-orphans
 ```
 
-> **Catatan port.** Skenario 1 diuji di port 8080. Setelah itu port 8080 di laptop kami dipakai aplikasi lain (halaman *CEF remote debugging*), sehingga load test menghasilkan `JSONDecodeError`. Skenario 2 dan 3 memakai mapping `8081:80` dan `--url http://localhost:8081/`.
-
 ## 2. LB dan Multi-instance Berjalan
 
 Seluruh container berhasil dibangun dan dijalankan.
@@ -168,8 +166,6 @@ Run 1 hanya tersimpan sebagai tangkapan layar karena folder `bukti/` belum dibua
 - **Latensi ekor tinggi:** rata-rata 294–364 ms (jauh di atas 20 ms) dan p95 sekitar 1,1–1,2 s karena 30 thread mengirim request serentak ke instance berbatas 0,5 CPU, sehingga request mengantre. Pola ini menyerupai lonjakan di awal penjualan tiket.
 
 ### 3.1 Satu instance dimatikan saat load test berjalan
-
-> **[ISI SETELAH TES DIJALANKAN]** Jalankan `python load_test.py -n 1000 -c 30 --label horizontal-3-app2-mati`; saat load test berjalan, di terminal lain jalankan `docker compose stop app2`. Catat di sini: request per instance, sukses/gagal, latensi, dan apa yang terjadi pada request yang sedang diproses app2. Lampirkan tangkapan layar dan `bukti/horizontal-3-app2-mati.txt`. Jangan diisi dengan dugaan; isi dengan hasil tes.
 
 ## 4. Analisis Horizontal vs Vertical
 
