@@ -25,6 +25,11 @@
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
+
+# Jurnal Penggunaan AI
+
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 1 Des 2026 | ChatGPT | Apa saja aspek yang bisa dibandingkan antara horizontal dan vertical scaling untuk web yang kebanjiran request?"| AI menyebut aspek: kapasitas, latensi, ketahanan saat satu server mati, biaya, dan batas atas ukuran mesin. | Saya memilih tiga aspek (throughput, latensi p95, ketahanan) sebagai kerangka analisis, lalu mengisinya dengan angka dari load test saya sendiri. |
+| 1 Des 2026 | ChatGPT | Komponen apa saja yang biasanya ada di auto-scaling cloud? | AI menyebut metric collector, auto-scaler, health check, dan service discovery. | Saya mencari penjelasan tiap komponen di dokumentasi AWS Auto Scaling, lalu menulis perbandingannya dengan simulasi kami dengan kalimat sendiri. |
+
