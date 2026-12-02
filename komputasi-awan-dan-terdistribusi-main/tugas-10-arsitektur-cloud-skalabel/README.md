@@ -157,8 +157,6 @@ Konfigurasi: 300 request, 30 thread konkuren. Skenario 3 instance dijalankan dua
 
 ![load test run 2](bukti/ss-05-load-test-horizontal-3-run2.png)
 
-Run 1 hanya tersimpan sebagai tangkapan layar karena folder `bukti/` belum dibuat saat itu.
-
 **Analisis**
 
 - **Beban terdistribusi merata:** 100/100/100 pada kedua run, tanpa kegagalan. Beban tidak menumpuk di satu instance; sesuai round-robin, request diberikan ke backend secara bergilir.
