@@ -1,17 +1,22 @@
-Tugas di kerjakan secara bergantian
-
-week 1
-week 2
-week 3
-week 4
-week 5
-week 6
-week 7
-week 8
-week 9
-week 10
-week 11
-week 12
-week 13
-week 14
-week 15
+# Komputasi Awan dan Terdistribusi
+ 
+Tugas dikerjakan secara bergantian.
+ 
+## Daftar Tugas
+ 
+- Week 1
+- Week 2
+- Week 3
+- Week 4
+- Week 5
+- Week 6
+- Week 7
+- Week 8
+- Week 9
+- Week 10
+- Week 11
+- Week 12
+- Week 13
+- Week 14
+- Week 15
+ 
