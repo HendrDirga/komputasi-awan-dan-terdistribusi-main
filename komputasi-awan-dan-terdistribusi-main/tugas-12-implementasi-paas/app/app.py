@@ -15,7 +15,7 @@ NAMA_KELOMPOK = "Cemara"
 
 @app.route("/", methods=["GET"])
 def index():
-    """Menampilkan identitas kelompok dan waktu server."""a
+    """Menampilkan identitas kelompok dan waktu server."""
     waktu_server = datetime.datetime.now(datetime.timezone.utc).astimezone()
     return f"""
     <!doctype html>
