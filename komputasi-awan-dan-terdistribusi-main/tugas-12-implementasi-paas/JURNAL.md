@@ -71,4 +71,4 @@ Untuk aplikasi Flask sederhana seperti yang dikerjakan pada Tugas 12, PaaS dapat
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 28/12/2026 | Chatgpt | Apa saja aspek yang perlu dibandingkan antara implementasi IaaS pada Tugas 11 menggunakan Docker dan implementasi PaaS pada Tugas 12 menggunakan PythonAnywhere? Berikan ide pembahasan tanpa membuat kesimpulan akhir. | AI menyarankan membandingkan pengelolaan sistem operasi, konfigurasi server, instalasi dependency, deployment, fleksibilitas, dan tanggung jawab pengguna. | Kelompok memeriksa kembali implementasi Tugas 11 dan Tugas 12, kemudian menentukan aspek yang benar-benar sesuai dengan pengerjaan kelompok. |
